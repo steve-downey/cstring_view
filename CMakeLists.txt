@@ -4,7 +4,7 @@ cmake_minimum_required(VERSION 3.30...4.4)
 
 project(
     beman.cstring_view
-    DESCRIPTION "A null-terminated string view."
+    DESCRIPTION "cstring_view, a null-terminated string view"
     LANGUAGES CXX
     VERSION 0.1.0
 )
