@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 # Standard answers and internal state managed by Copier
-_commit: v2.4.1-43-ga76b301
+_commit: v2.4.1-49-g63f5ec4
 _src_path: https://github.com/steve-downey/exemplar.git
 description: cstring_view, a null-terminated string view
 maintainer: dascandy

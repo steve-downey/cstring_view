@@ -10,15 +10,31 @@ This repository is generated from the Beman exemplar Copier template and is kept
 
 ## Running an update
 
-The template currently lives on the `copier` branch of a fork; `bemanproject/exemplar` main does not
-carry `copier.yml` yet.
+The template lives on the `copier-extended` branch of a fork; `bemanproject/exemplar` main does not
+carry `copier.yml` yet. `copier-extended` is the upstream `copier` branch plus this project's
+preferred developer tooling (see below), so **always pass the ref** — without it Copier looks for
+the latest PEP 440 tag and picks up the wrong tree.
 
 ```shell
-uvx --from copier copier update --trust --vcs-ref copier
+uvx --from copier copier update --trust --vcs-ref copier-extended
 ```
 
-Once the `copier` branch merges into `bemanproject/exemplar` main, change `_src_path` in
-`.copier-answers.yml` to `https://github.com/bemanproject/exemplar.git` and drop `--vcs-ref`.
+`copier-extended` must never be rebased, only merged into — Copier records template commit hashes
+in `.copier-answers.yml`. See `BRANCH-POLICY.md` on that branch. To pull upstream changes through:
+merge `main` into `copier`, then `copier` into `copier-extended`, then run the update above.
+
+## What `copier-extended` adds
+
+Purely additive on top of the upstream `copier` branch:
+
+* `Makefile` — `uv`-driven build workflow, coverage, and git-subtree targets for infra
+* `pyproject.toml` — pinned dev tooling (cmake, clang-format, gcovr, pre-commit)
+* `cmake/` — per-compiler-version toolchain files (GCC 12–16, Clang 16–22) for the Makefile
+  workflow. This is a *separate* set from `infra/cmake/`, which is what `CMakePresets.json` uses;
+  both are expected to coexist.
+* `.github/workflows/` — CodeQL, OSSF Scorecard, and Doxygen GitHub Pages publishing, plus
+  `.yamllint`
+* A `process_coverage` CMake target driven by `cmake/gcovr.cfg.in`
 
 ## Deliberate divergences from the template
 
