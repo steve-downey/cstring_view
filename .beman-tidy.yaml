@@ -6,4 +6,4 @@
 
 disabled_rules: []
 ignored_paths:
-    - infra/
+  - infra/

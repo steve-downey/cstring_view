@@ -1,7 +1,7 @@
 {
   "name": "beman-cstring-view",
   "version-semver": "@VERSION@",
-  "description": "A null-terminated string view.",
+  "description": "cstring_view, a null-terminated string view",
   "homepage": "https://github.com/bemanproject/cstring_view",
   "license": "Apache-2.0 WITH LLVM-exception",
   "dependencies": [

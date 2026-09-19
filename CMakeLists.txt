@@ -4,7 +4,7 @@ cmake_minimum_required(VERSION 3.30...4.4)
 
 project(
     beman.cstring_view
-    DESCRIPTION "A null-terminated string view."
+    DESCRIPTION "cstring_view, a null-terminated string view"
     LANGUAGES CXX
     VERSION 0.1.0
 )
@@ -64,3 +64,14 @@ endif()
 if(BEMAN_CSTRING_VIEW_BUILD_EXAMPLES)
     add_subdirectory(examples)
 endif()
+
+# Coverage
+configure_file("cmake/gcovr.cfg.in" gcovr.cfg @ONLY)
+
+add_custom_target(
+    process_coverage
+    WORKING_DIRECTORY ${CMAKE_BINARY_DIR}
+    COMMENT "Running gcovr to process coverage results"
+    COMMAND mkdir -p coverage
+    COMMAND gcovr --config gcovr.cfg .
+)
